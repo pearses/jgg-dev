@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Player Sponsorship — Just Good Grips</title>
-  <meta name="description" content="Just Good Grips backs players who are serious about their game. Sponsorship applications are currently closed.">
+  <meta name="description" content="Just Good Grips backs players who are serious about their game. Second intake now open. Applications close 14 December 2026.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -150,6 +150,62 @@
       text-underline-offset: 3px;
     }
 
+    .sponsor-form-section {
+      padding: 72px 24px 96px;
+      background: var(--white);
+    }
+    .sponsor-form-inner {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .review-page-title {
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .review-page-sub {
+      font-size: 0.9375rem;
+      color: var(--mid);
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+    .sponsor-open-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--green);
+      border-radius: 99px;
+      padding: 5px 14px;
+      margin-bottom: 20px;
+    }
+    .sponsor-form-submit { width: 100%; margin-top: 8px; }
+    .sponsor-success {
+      text-align: center;
+      padding: 64px 24px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .sponsor-success-icon { font-size: 3rem; margin-bottom: 20px; }
+    .sponsor-success h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .sponsor-success p {
+      font-size: 0.9375rem;
+      color: var(--mid);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
     @media (max-width: 700px) {
       .sponsor-benefits-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -195,7 +251,7 @@
 
     <!-- ===================== HERO ===================== -->
     <section class="sponsor-hero">
-      <div class="sponsor-hero-eyebrow">Player Sponsorship</div>
+      <div class="sponsor-hero-eyebrow" id="sponsorEyebrow">Second Intake Now Open</div>
       <h1 class="sponsor-hero-title">Your overgrips.<br><span>Covered.</span></h1>
       <p class="sponsor-hero-sub">
         Just Good Grips backs a small, carefully selected group of players who embody the competitive spirit and commitment the brand represents.
@@ -243,14 +299,70 @@
       </div>
     </section>
 
-    <!-- ===================== CLOSED NOTICE ===================== -->
-    <section class="sponsor-closed-section">
+    <!-- ===================== FORM (second intake) ===================== -->
+    <section class="sponsor-form-section" id="sponsorOpen">
+      <div id="sponsorFormWrap" class="sponsor-form-inner">
+
+        <div class="sponsor-open-badge">Applications close 14 December</div>
+        <h2 class="review-page-title">Second intake now open.</h2>
+        <p class="review-page-sub">Our first intake brought in applications from players across Australia, Japan and Germany, and we're excited to open the door again. Fill this out and our team will review your application personally. No automated replies.</p>
+
+        <form id="sponsorForm" method="POST">
+
+          <div class="review-form-row">
+            <label class="review-form-label" for="sponsorName">Your name</label>
+            <input class="review-form-input" type="text" id="sponsorName" name="name" placeholder="e.g. Alex Mitchell" required>
+          </div>
+          <div class="review-form-row">
+            <label class="review-form-label" for="sponsorEmail">Email address</label>
+            <input class="review-form-input" type="email" id="sponsorEmail" name="email" placeholder="e.g. alex@example.com" required>
+          </div>
+          <div class="review-form-row">
+            <label class="review-form-label" for="sponsorClub">Where are you currently competing? (Club, school or comp)</label>
+            <input class="review-form-input" type="text" id="sponsorClub" name="club_and_division" placeholder="e.g. Trinity Gardens Tennis Club, Division 2 Open" required>
+          </div>
+          <div class="review-form-row">
+            <label class="review-form-label" for="sponsorTournament">Any tournament experience?</label>
+            <textarea class="review-form-input review-form-textarea" id="sponsorTournament" name="tournament_experience" placeholder="e.g. Tennis SA Junior Championships, club ladder finals..." rows="3"></textarea>
+          </div>
+          <div class="review-form-row">
+            <label class="review-form-label" for="sponsorSurface">Do you have a favourite court surface?</label>
+            <select class="review-form-input" id="sponsorSurface" name="surface">
+              <option value="" disabled selected>Select a surface</option>
+              <option value="Hard court">Hard court</option>
+              <option value="Clay">Clay</option>
+              <option value="Grass">Grass</option>
+              <option value="No preference">No preference</option>
+            </select>
+          </div>
+          <div class="review-form-row">
+            <label class="review-form-label" for="sponsorCoach">Who is your current tennis coach?</label>
+            <input class="review-form-input" type="text" id="sponsorCoach" name="coach" placeholder="e.g. John Smith">
+          </div>
+          <div class="review-form-row">
+            <label class="review-form-label" for="sponsorWhy">Why do you want to be sponsored by Just Good Grips?</label>
+            <textarea class="review-form-input review-form-textarea" id="sponsorWhy" name="why" placeholder="Tell us a bit about yourself, your game, and why you think you'd be a good fit..." rows="4"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary sponsor-form-submit">Submit Application</button>
+        </form>
+      </div>
+
+      <div id="sponsorSuccess" class="sponsor-success" hidden>
+        <div class="sponsor-success-icon">🎾</div>
+        <h2>Application received.</h2>
+        <p>Thanks for applying to our second intake. We review every application personally and will be in touch after applications close on 14 December if we think you're a good fit.</p>
+        <a href="/" class="btn btn-primary">Back to Just Good Grips</a>
+      </div>
+    </section>
+
+    <!-- ===================== CLOSED NOTICE (shown automatically after 14 Dec) ===================== -->
+    <section class="sponsor-closed-section" id="sponsorClosed" hidden>
       <div class="sponsor-closed-inner">
         <div class="sponsor-closed-badge">Applications Closed</div>
-        <h2 class="sponsor-closed-title">First intake is now closed.</h2>
+        <h2 class="sponsor-closed-title">Second intake is now closed.</h2>
         <p class="sponsor-closed-body">
-          Thank you to everyone who took the time to apply. The response to our first sponsorship intake has been incredible and we are genuinely grateful for the interest from players across Australia, Japan and Germany.
-          We are currently reviewing applications and will be reaching out to selected players directly.
+          Thank you to everyone who took the time to apply. We are currently reviewing applications and will be reaching out to selected players directly.
         </p>
         <div class="sponsor-closed-divider"></div>
         <p class="sponsor-closed-note">
@@ -293,5 +405,38 @@
   </footer>
 
   <script src="../script.js"></script>
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbys76JfiiUtOxm1hz1-5_PpRQ_O_AGyScQjnusAmenNVop1aXBfPcbhbmcp_PAxcJgn/exec';
+
+    // Applications close at the end of 14 December 2026, Adelaide time (ACDT, UTC+10:30)
+    const INTAKE_CLOSES = new Date('2026-12-14T23:59:59+10:30');
+
+    if (new Date() > INTAKE_CLOSES) {
+      document.getElementById('sponsorOpen').hidden = true;
+      document.getElementById('sponsorClosed').hidden = false;
+      document.getElementById('sponsorEyebrow').textContent = 'Player Sponsorship';
+    }
+
+    const form        = document.getElementById('sponsorForm');
+    const formWrap    = document.getElementById('sponsorFormWrap');
+    const successWrap = document.getElementById('sponsorSuccess');
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = form.querySelector('[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Submitting…';
+      try {
+        // no-cors required for cross-origin requests to Google Apps Script
+        await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new FormData(form) });
+        formWrap.hidden = true;
+        successWrap.hidden = false;
+      } catch {
+        btn.disabled = false;
+        btn.textContent = 'Submit Application';
+        alert('Something went wrong. Please try again.');
+      }
+    });
+  </script>
 </body>
 </html>
