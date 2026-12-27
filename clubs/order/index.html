@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Club Reorder - Just Good Grips</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../clubs.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="../../index.html" class="logo">
+        <img src="../../images/logo-black.svg" alt="Just Good Grips" class="logo-img">
+      </a>
+      <div class="header-actions">
+        <a href="../" class="btn btn-outline">For Clubs</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="clubs-section clubs-section--grey">
+      <div class="clubs-form-wrap">
+
+        <div id="orderFormWrap">
+          <p class="clubs-tag">Partner clubs</p>
+          <h1 class="clubs-title">Club reorder</h1>
+          <p class="clubs-form-sub">Pick what you need and we'll confirm stock and delivery, then email your invoice from Stripe with your club pricing applied. Not a partner yet? <a href="../#apply" style="color:var(--black);font-weight:600;">Apply for a club account</a>.</p>
+
+          <form class="clubs-form" id="orderForm" action="https://formspree.io/f/xbdzakae" method="POST" novalidate>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="account">Club account number</label>
+                <input class="form-input" type="text" id="account" name="club_account" placeholder="e.g. JGG-C001" autocomplete="off" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="club">Club name</label>
+                <input class="form-input" type="text" id="club" name="club_name" placeholder="e.g. Seacliff Tennis Club" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="name">Your name</label>
+                <input class="form-input" type="text" id="name" name="name" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="email">Email for the invoice</label>
+                <input class="form-input" type="email" id="email" name="email" required>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <span class="form-label">What do you need?</span>
+              <div class="qty-list">
+                <div class="qty-row">
+                  <div>
+                    <div class="qty-name">3 Pack</div>
+                    <div class="qty-desc">3 overgrips, White</div>
+                  </div>
+                  <div class="qty-stepper" data-grips="3">
+                    <button type="button" data-step="-1" aria-label="Fewer 3 packs">−</button>
+                    <input type="number" name="qty_3_pack" value="0" min="0" max="500" inputmode="numeric" aria-label="Number of 3 packs">
+                    <button type="button" data-step="1" aria-label="More 3 packs">+</button>
+                  </div>
+                </div>
+                <div class="qty-row">
+                  <div>
+                    <div class="qty-name">12 Pack</div>
+                    <div class="qty-desc">12 overgrips, White</div>
+                  </div>
+                  <div class="qty-stepper" data-grips="12">
+                    <button type="button" data-step="-1" aria-label="Fewer 12 packs">−</button>
+                    <input type="number" name="qty_12_pack" value="0" min="0" max="500" inputmode="numeric" aria-label="Number of 12 packs">
+                    <button type="button" data-step="1" aria-label="More 12 packs">+</button>
+                  </div>
+                </div>
+                <div class="qty-row">
+                  <div>
+                    <div class="qty-name">60 Pack</div>
+                    <div class="qty-desc">60 overgrips, White. Ideal for selling singles</div>
+                  </div>
+                  <div class="qty-stepper" data-grips="60">
+                    <button type="button" data-step="-1" aria-label="Fewer 60 packs">−</button>
+                    <input type="number" name="qty_60_pack" value="0" min="0" max="500" inputmode="numeric" aria-label="Number of 60 packs">
+                    <button type="button" data-step="1" aria-label="More 60 packs">+</button>
+                  </div>
+                </div>
+              </div>
+              <p class="qty-total">Total: <strong id="gripTotal">0 grips</strong></p>
+              <input type="hidden" name="total_grips" id="totalGripsField" value="0">
+            </div>
+
+            <div class="form-field">
+              <span class="form-label">Delivery</span>
+              <div class="radio-group">
+                <label class="radio-card">
+                  <input type="radio" name="delivery" value="Adelaide drop-off" checked>
+                  <div><strong>Adelaide drop-off</strong><span>We deliver to your club</span></div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="delivery" value="Post">
+                  <div><strong>Post</strong><span>Free shipping to your club address</span></div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="po">PO number <span class="form-optional">(optional)</span></label>
+                <input class="form-input" type="text" id="po" name="po_number">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="needby">Needed by <span class="form-optional">(optional)</span></label>
+                <input class="form-input" type="date" id="needby" name="needed_by">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="notes">Notes <span class="form-optional">(optional)</span></label>
+              <textarea class="form-textarea" id="notes" name="notes" placeholder="Delivery instructions, changes to your address, anything else..."></textarea>
+            </div>
+
+            <input type="hidden" name="_subject" id="orderSubject" value="Club Reorder - Just Good Grips">
+            <input type="hidden" name="form_type" value="Club reorder">
+
+            <p class="form-error" hidden></p>
+            <button type="submit" class="btn btn-primary clubs-submit">Send Order →</button>
+            <p class="form-note">Nothing is charged now. You'll receive an invoice by email once we confirm your order.</p>
+          </form>
+        </div>
+
+        <div class="clubs-success" id="orderSuccess" hidden>
+          <div class="clubs-success-icon">📦</div>
+          <h2>Order received.</h2>
+          <p>Thanks! We'll confirm stock and delivery, then email your invoice from Stripe with your club pricing applied. Usually within 1 business day.</p>
+          <a href="../../index.html" class="btn btn-primary">Back to Just Good Grips</a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="clubs-footer">
+    <p>Questions about an order? Email <a href="mailto:contact@justgoodgrips.com">contact@justgoodgrips.com</a></p>
+    <p>&copy; 2026 Just Good Grips Pty Ltd</p>
+  </footer>
+
+  <script src="../clubs.js"></script>
+  <script>
+    const steppers = document.querySelectorAll('.qty-stepper');
+    const totalEl = document.getElementById('gripTotal');
+    const totalField = document.getElementById('totalGripsField');
+
+    function qtyOf(input) {
+      const n = parseInt(input.value, 10);
+      return Number.isFinite(n) && n > 0 ? Math.min(n, 500) : 0;
+    }
+    function updateTotal() {
+      let grips = 0;
+      steppers.forEach(s => { grips += qtyOf(s.querySelector('input')) * Number(s.dataset.grips); });
+      totalEl.textContent = grips + ' grips';
+      totalField.value = grips;
+      return grips;
+    }
+    steppers.forEach(s => {
+      const input = s.querySelector('input');
+      s.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        input.value = Math.max(0, Math.min(500, qtyOf(input) + Number(b.dataset.step)));
+        updateTotal();
+      }));
+      input.addEventListener('input', updateTotal);
+      input.addEventListener('blur', () => { input.value = qtyOf(input); updateTotal(); });
+    });
+
+    // Remember club details on this device for faster repeat orders
+    const REMEMBER = ['account', 'club', 'name', 'email'];
+    REMEMBER.forEach(id => {
+      const v = localStorage.getItem('jgg_club_' + id);
+      if (v) document.getElementById(id).value = v;
+    });
+
+    jggFormspree('orderForm', 'orderFormWrap', 'orderSuccess', form => {
+      for (const id of REMEMBER) {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) return 'Please fill in your club account number, club name, your name and email.';
+        if (id === 'email' && !el.checkValidity()) return 'Please enter a valid email address.';
+      }
+      steppers.forEach(s => { const i = s.querySelector('input'); i.value = qtyOf(i); });
+      if (updateTotal() === 0) return 'Please add at least one pack to your order.';
+      REMEMBER.forEach(id => localStorage.setItem('jgg_club_' + id, document.getElementById(id).value.trim()));
+      document.getElementById('orderSubject').value =
+        'Club Reorder: ' + document.getElementById('club').value.trim() +
+        ' (' + document.getElementById('account').value.trim() + ')';
+      return '';
+    });
+  </script>
+</body>
+</html>

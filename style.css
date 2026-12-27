@@ -2077,6 +2077,13 @@ a {
 }
 
 /* CTAs */
+.club-section .btn-primary {
+  background: var(--green);
+  color: var(--black);
+}
+.club-section .btn-primary:hover {
+  background: var(--green-dark);
+}
 .club-section-ctas {
   display: flex;
   gap: 14px;

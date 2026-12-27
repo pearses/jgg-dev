@@ -38,19 +38,28 @@ Open `index.html` directly in a browser — no server or build step required. Fo
 
 The site spans multiple files/pages:
 
-- **`index.html`** — Main single-page layout: Header → Hero → Products → Features → Testimonials → About → Stores → Club → Footer
-- **`membership/index.html`** — JGG Club membership page (quiz + tier selection). Accessible at `/membership`
-- **`contact/index.html`** — Stockist/retailer enquiry form. Accessible at `/contact`
+- **`index.html`** — Main single-page layout: Header → Hero → Products → Stores → Features → Reviews → For Clubs (B2B, `#club`) → About → Coming Soon → Footer
+- **`clubs/index.html`** — B2B page for tennis clubs/pro shops: pitch + club account application (Formspree). Accessible at `/clubs`. **No prices shown.**
+- **`clubs/order/index.html`** — Partner club reorder form (noindex, not in nav). Quantities only, no prices. Accessible at `/clubs/order`
+- **`clubs/clubs.css`, `clubs/clubs.js`** — Shared styles and Formspree helper for the club pages
+- **`thanks/index.html`** — Post-purchase page for the player Stripe link's after-payment redirect
+- **`membership.html`, `stockist.html`** — Redirect stubs only (memberships retired; stockist enquiries moved to `/clubs`)
 - **`poster.html`** — Print price list poster (internal use)
 - **`style.css`** — All styles shared across pages. CSS custom properties (tokens) are defined at the top in `:root`. The design is Wilson-inspired, minimal, black/white with tennis-ball green (`#c8e617`) as the accent.
 - **`script.js`** — Vanilla JS: sticky header shadow on scroll, mobile nav toggle, smooth-scroll, product modal gallery, review carousel.
 
 **Clean URL structure** (GitHub Pages folder trick — each page is a `folder/index.html`):
 - `/` → `index.html`
-- `/membership` → `membership/index.html`
-- `/contact` → `contact/index.html`
+- `/clubs` → `clubs/index.html`
+- `/clubs/order` → `clubs/order/index.html`
 
-Asset paths inside `membership/` and `contact/` use `../` prefix (e.g. `../style.css`, `../images/`).
+Asset paths inside subfolders use `../` (or `../../`) prefixes. New pages use **relative** links so they also work on the dev site, which is served from the `/jgg-dev/` subpath.
+
+## B2B Focus (Dec 2026)
+
+The business focus is clubs (B2B). Player subscription memberships ("JGG Club") were **retired** in Dec 2026; the nav item "Club" became **"For Clubs"** → `/clubs`. Players still buy one-off packs via the Stripe Payment Link, and the UGC creator program (`/ugc/<name>`, Stripe promo codes) continues.
+
+Club accounts need manual approval. Club pricing is personalised via Stripe customer coupons and invoices are sent from Stripe. Never put club prices or details in this (public) repo. See `docs/club-accounts.md`.
 
 ## Page Section Order
 
@@ -134,27 +143,13 @@ All prices include a $2.99 handling fee baked in:
 | Product | Price | Per grip |
 |---------|-------|----------|
 | 12-pack (one-time) | $32.98 AUD | $2.75 |
-| 24-pack subscription | $62.97 AUD | $2.62 |
-| 36-pack subscription | $92.96 AUD | $2.58 |
 
 ### Active Payment Links
 
 **One-time (12-pack white):**
 `https://buy.stripe.com/cNi00l1OD8nf3Drgpk83C0w`
 
-**Membership subscriptions** (in `membership.html` `MEMBERSHIP_LINKS` JS object):
-
-| Key | Interval | Link |
-|-----|----------|------|
-| `12-2` | 12 grips / 2 weeks | `https://buy.stripe.com/eVq4gBeBpgTLgqd4GC83C0l` |
-| `12-4` | 12 grips / 4 weeks | `https://buy.stripe.com/bJe8wRcth7jb4Hva0W83C0m` |
-| `12-12` | 12 grips / 12 weeks | `https://buy.stripe.com/aFafZj8d15b32zn8WS83C0n` |
-| `24-2` | 24 grips / 2 weeks | `https://buy.stripe.com/dRm5kF0Kz0UNa1P3Cy83C0o` |
-| `24-4` | 24 grips / 4 weeks | `https://buy.stripe.com/dRm8wRal9bzr5Lz6OK83C0p` |
-| `24-12` | 24 grips / 12 weeks | `https://buy.stripe.com/28EcN7dxlcDv8XL3Cy83C0q` |
-| `36-2` | 36 grips / 2 weeks | `https://buy.stripe.com/6oU4gBdxleLDa1P8WS83C0r` |
-| `36-4` | 36 grips / 4 weeks | `https://buy.stripe.com/eVq28t3WL9rjfm97SO83C0s` |
-| `36-12` | 36 grips / 12 weeks | `https://buy.stripe.com/dRmaEZ3WLeLD1vjehc83C0t` |
+**Membership subscriptions:** retired Dec 2026. The 9 subscription Payment Links should be archived in Stripe once no active subscriptions remain.
 
 ### Payment Link Config (all links)
 
@@ -168,7 +163,6 @@ All active payment links are configured with:
 
 Current live Stripe link for 12-pack white (single purchase): `https://buy.stripe.com/3cI5kF50PcDv6PDehc83C0k`
 
-Membership subscription links are in `membership/index.html` in the `STRIPE_LINKS` JS object.
 
 ## Images
 
