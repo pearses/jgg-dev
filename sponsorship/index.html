@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Player Sponsorship — Just Good Grips</title>
-  <meta name="description" content="Just Good Grips backs players who are serious about their game. Second intake now open. Applications close 14 December 2026.">
+  <meta name="description" content="Just Good Grips backs players who are serious about their game. Our current sponsorship intake is closed.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -251,7 +251,7 @@
 
     <!-- ===================== HERO ===================== -->
     <section class="sponsor-hero">
-      <div class="sponsor-hero-eyebrow" id="sponsorEyebrow">Second Intake Now Open</div>
+      <div class="sponsor-hero-eyebrow" id="sponsorEyebrow">Player Sponsorship</div>
       <h1 class="sponsor-hero-title">Your overgrips.<br><span>Covered.</span></h1>
       <p class="sponsor-hero-sub">
         Just Good Grips backs a small, carefully selected group of players who embody the competitive spirit and commitment the brand represents.
@@ -300,7 +300,7 @@
     </section>
 
     <!-- ===================== FORM (second intake) ===================== -->
-    <section class="sponsor-form-section" id="sponsorOpen">
+    <section class="sponsor-form-section" id="sponsorOpen" hidden>
       <div id="sponsorFormWrap" class="sponsor-form-inner">
 
         <div class="sponsor-open-badge">Applications close 14 December</div>
@@ -356,11 +356,11 @@
       </div>
     </section>
 
-    <!-- ===================== CLOSED NOTICE (shown automatically after 14 Dec) ===================== -->
-    <section class="sponsor-closed-section" id="sponsorClosed" hidden>
+    <!-- ===================== CLOSED NOTICE ===================== -->
+    <section class="sponsor-closed-section" id="sponsorClosed">
       <div class="sponsor-closed-inner">
         <div class="sponsor-closed-badge">Applications Closed</div>
-        <h2 class="sponsor-closed-title">Second intake is now closed.</h2>
+        <h2 class="sponsor-closed-title">Our current intake is now closed.</h2>
         <p class="sponsor-closed-body">
           Thank you to everyone who took the time to apply. We are currently reviewing applications and will be reaching out to selected players directly.
         </p>
@@ -407,15 +407,6 @@
   <script src="../script.js"></script>
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbys76JfiiUtOxm1hz1-5_PpRQ_O_AGyScQjnusAmenNVop1aXBfPcbhbmcp_PAxcJgn/exec';
-
-    // Applications close at the end of 14 December 2026, Adelaide time (ACDT, UTC+10:30)
-    const INTAKE_CLOSES = new Date('2026-12-14T23:59:59+10:30');
-
-    if (new Date() > INTAKE_CLOSES) {
-      document.getElementById('sponsorOpen').hidden = true;
-      document.getElementById('sponsorClosed').hidden = false;
-      document.getElementById('sponsorEyebrow').textContent = 'Player Sponsorship';
-    }
 
     const form        = document.getElementById('sponsorForm');
     const formWrap    = document.getElementById('sponsorFormWrap');
